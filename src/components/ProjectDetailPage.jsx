@@ -1,0 +1,295 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+export default function ProjectDetailPage({
+    project,
+    whatsappUrl,
+    mailtoUrl,
+    facebookUrl
+}) {
+    if (!project) return null;
+
+    const handleBackToProjects = (e) => {
+        // Si fue abierto en una pestaña nueva con window.opener, vuelve o navega al portafolio
+        e.preventDefault();
+        window.location.href = '/#portafolio';
+    };
+
+    return (
+        <div className="min-h-screen bg-[#070b12] text-slate-50 selection:bg-cyan-500 selection:text-slate-950">
+            {/* BARRA SUPERIOR */}
+            <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#070b12]/90 border-b border-slate-800/80">
+                <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                    <a href="/" className="flex items-center gap-3 group">
+                        <img
+                            src="/images/nova-logo.png"
+                            alt="Isotipo NovaCreativa"
+                            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <img
+                            src="/images/nova-letras.png"
+                            alt="NovaCreativa"
+                            className="h-7 w-auto object-contain brightness-0 invert"
+                        />
+                    </a>
+
+                    <div className="flex items-center gap-4">
+                        <a
+                            href="/#portafolio"
+                            onClick={handleBackToProjects}
+                            className="text-xs font-semibold uppercase tracking-widest text-slate-400 hover:text-cyan-400 transition-colors"
+                        >
+                            Proyectos
+                        </a>
+                        <a
+                            href="#contacto-proyecto"
+                            className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-5 py-2.5 rounded-full font-bold text-sm transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+                        >
+                            Hablemos
+                            <ArrowRight className="w-4 h-4" />
+                        </a>
+                    </div>
+                </nav>
+            </header>
+
+            <main>
+                {/* ENCABEZADO DEL CASO DE ESTUDIO */}
+                <section className="max-w-5xl mx-auto px-6 pt-14 pb-12">
+                    <a
+                        href="/#portafolio"
+                        onClick={handleBackToProjects}
+                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-cyan-400 transition-colors mb-10"
+                    >
+                        <ArrowLeft className="w-4 h-4" />
+                        Todos los proyectos
+                    </a>
+
+                    <span className="block text-xs font-bold uppercase tracking-[0.22em] text-cyan-400 mb-3">
+                        Caso de estudio
+                    </span>
+
+                    <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white mb-10">
+                        {project.title}
+                    </h1>
+
+                    {/* METADATOS (AÑO, CLIENTE, SERVICIOS) */}
+                    <div className="flex flex-wrap items-end justify-between gap-6 pb-8 border-b border-slate-800/80">
+                        <div className="flex items-center gap-10">
+                            <div>
+                                <span className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                                    Año
+                                </span>
+                                <span className="text-sm font-bold text-slate-100">
+                                    {project.year || '2026'}
+                                </span>
+                            </div>
+                            <div>
+                                <span className="block text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                                    Cliente
+                                </span>
+                                <span className="text-sm font-bold text-slate-100">
+                                    {project.client || project.title}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2.5">
+                            {(project.tags || [project.category]).map((tag, idx) => (
+                                <span
+                                    key={idx}
+                                    className="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#111827] border border-slate-800 text-slate-300"
+                                >
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* IMAGEN PRINCIPAL PANORÁMICA */}
+                <section className="max-w-5xl mx-auto px-6 pb-20">
+                    <div className="rounded-3xl overflow-hidden border border-slate-800 bg-[#0d1320] shadow-[0_0_50px_rgba(6,182,212,0.12)]">
+                        <img
+                            src={project.image}
+                            alt={project.title}
+                            className="w-full max-h-[620px] object-cover"
+                        />
+                    </div>
+                </section>
+
+                {/* EL PROYECTO & NUESTRA PROPUESTA */}
+                <section className="max-w-3xl mx-auto px-6 space-y-20 pb-24">
+                    <div>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tight">
+                            El proyecto
+                        </h2>
+                        <div className="space-y-4 text-slate-300 text-base md:text-[1.05rem] leading-relaxed">
+                            {(project.theProject || [
+                                `${project.title} buscaba proyectar una imagen sólida, profesional y memorable capaz de conectar con su público objetivo y diferenciarse en su sector.`
+                            ]).map((paragraph, i) => (
+                                <p key={i}>{paragraph}</p>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tight">
+                            Nuestra propuesta
+                        </h2>
+                        <div className="space-y-4 text-slate-300 text-base md:text-[1.05rem] leading-relaxed">
+                            {(project.ourApproach || [
+                                'Desarrollamos un sistema visual coherente, piezas gráficas de alto impacto y lineamientos de comunicación pensados para funcionar tanto en entornos físicos como digitales.'
+                            ]).map((paragraph, i) => (
+                                <p key={i}>{paragraph}</p>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* CITA DESTACADA */}
+                {project.quote && (
+                    <section className="max-w-4xl mx-auto px-6 py-16 text-center border-y border-slate-800/70">
+                        <blockquote className="text-2xl md:text-4xl font-bold text-white leading-snug tracking-tight">
+                            “{project.quote}”
+                        </blockquote>
+                    </section>
+                )}
+
+                {/* GALERÍA DEL PROYECTO */}
+                <section className="max-w-5xl mx-auto px-6 py-24">
+                    <span className="block text-xs font-bold uppercase tracking-[0.22em] text-cyan-400 mb-8">
+                        Galería
+                    </span>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {(project.gallery || [
+                            { src: project.image, label: '01 · Identidad Principal' },
+                            { src: project.image, label: '02 · Aplicación Gráfica' },
+                            { src: project.image, label: '03 · Sistema Digital' }
+                        ]).map((item, index) => (
+                            <figure
+                                key={index}
+                                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-slate-800 bg-[#111827] flex items-center justify-center"
+                            >
+                                <img
+                                    src={item.src}
+                                    alt={item.label}
+                                    className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                                />
+                                <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#070b12] via-[#070b12]/70 to-transparent text-xs font-semibold text-slate-300 tracking-wider">
+                                    {item.label}
+                                </figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </section>
+
+                {/* SECCIÓN DE CONTACTO (MISMA ESTÉTICA NOVA CREATIVA) */}
+                <section
+                    id="contacto-proyecto"
+                    className="bg-[#070b12] text-white px-6 py-20 md:py-24 border-t border-slate-800/80"
+                >
+                    <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+                        <div className="max-w-[560px] w-full">
+                            <div className="inline-flex items-center gap-3.5 mb-8">
+                                <img
+                                    src="/images/nova-logo.png"
+                                    alt="Isotipo NovaCreativa"
+                                    className="h-12 md:h-14 w-auto object-contain"
+                                />
+                                <img
+                                    src="/images/nova-letras.png"
+                                    alt="NovaCreativa"
+                                    className="h-9 md:h-10 w-auto object-contain brightness-0 invert"
+                                />
+                            </div>
+
+                            <h2 className="text-3xl md:text-[2.35rem] font-extrabold leading-[1.18] tracking-tight text-white mb-4">
+                                Tu próximo proyecto comienza con una idea.
+                            </h2>
+                            <p className="text-[0.98rem] leading-relaxed text-slate-400 mb-9">
+                                Cuéntanos qué tienes en mente. En Nova Creativa estamos listos para ayudarte a desarrollar, renovar o fortalecer la imagen y comunicación de tu negocio.
+                            </p>
+
+                            <div className="flex flex-col gap-3.5 w-full max-w-[340px]">
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
+                                >
+                                    <span>WhatsApp</span>
+                                </a>
+
+                                <a
+                                    href={mailtoUrl}
+                                    className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
+                                >
+                                    <span>novacreativanic@outlook.com</span>
+                                </a>
+
+                                <a
+                                    href={facebookUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
+                                >
+                                    <span>Nova Creativa en Facebook</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col items-start md:items-center pt-2">
+                            <span className="text-[0.95rem] font-bold text-white mb-6 md:mb-8">
+                                Síguenos
+                            </span>
+                            <div className="flex flex-row md:flex-col items-center gap-6 md:gap-8">
+                                <a
+                                    href={mailtoUrl}
+                                    aria-label="Correo electrónico"
+                                    className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+                                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
+                                </a>
+                                <a
+                                    href={facebookUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Facebook"
+                                    className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                    </svg>
+                                </a>
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="WhatsApp"
+                                    className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+                                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer className="bg-[#090D16] border-t border-slate-800/80 py-12">
+                <section className="max-w-7xl mx-auto px-6 text-center space-y-3 text-sm text-slate-400">
+                    <p className="max-w-2xl mx-auto text-slate-300">
+                        Nova Creativa es un estudio creativo que desarrolla identidad de marca, diseño gráfico, contenido audiovisual y soluciones de comunicación digital.
+                    </p>
+                    <p>© 2026 Nova Creativa. Todos los derechos reservados.</p>
+                </section>
+            </footer>
+        </div>
+    );
+}

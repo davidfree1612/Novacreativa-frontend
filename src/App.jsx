@@ -1,12 +1,12 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import LogosMarquee from './components/LogosMarquee';
+import ProjectDetailPage from './components/ProjectDetailPage';
 import {
   Palette,
   Globe,
   Rocket,
   Layers,
   ArrowRight,
-  X,
   Menu,
   Lightbulb,
   PenTool,
@@ -64,45 +64,159 @@ const SERVICES = [
 const PROJECTS = [
   {
     id: 1,
+    slug: 'autopartes-albuquerque',
     title: 'AUTOPARTES ALBUQUERQUE',
+    client: 'Autopartes Albuquerque',
+    year: '2026',
     category: 'Branding',
-    image: '/images/albuquerquebaner.jpg'
+    tags: ['Branding', 'Diseño Publicitario', 'Identidad Visual'],
+    image: '/images/albuquerquebaner.jpg',
+    theProject: [
+      'Autopartes Albuquerque necesitaba renovar su presencia visual y estructurar una línea gráfica comercial que comunicara confianza, disponibilidad de repuestos y respaldo técnico en el sector automotriz.',
+      'El reto principal consistió en unificar su fachada física y sus piezas promocionales bajo un lenguaje visual limpio, legible y de alto impacto.'
+    ],
+    ourApproach: [
+      'Diseñamos un sistema gráfico modular centrado en sus colores institucionales, rotulación exterior de alta visibilidad y plantillas publicitarias optimizadas para promociones de catálogo y redes sociales.',
+      'Con esta nueva estructura visual, la marca logró proyectar mayor solidez frente a talleres, flotillas y clientes finales.'
+    ],
+    quote: 'Una identidad clara y comercial que posiciona cada repuesto con fuerza y respaldo.',
+    gallery: [
+      { src: '/images/albuquerquebaner.jpg', label: '01 · Sistema Promocional' },
+      { src: '/images/albuquerque.png', label: '02 · Logotipo Oficial' },
+      { src: '/images/albuquerquebaner.jpg', label: '03 · Aplicación Comercial' }
+    ]
   },
   {
     id: 2,
+    slug: 'multec',
     title: 'MULTEC',
+    client: 'MULTEC',
+    year: '2026',
     category: 'Web',
-    image: '/images/multecbaner.png'
+    tags: ['Web', 'Branding', 'Diseño Publicitario'],
+    image: '/images/multecbaner.png',
+    theProject: [
+      'MULTEC requería fortalecer su presencia corporativa y comercial para presentar sus servicios técnicos y soluciones especializadas de manera clara y profesional.'
+    ],
+    ourApproach: [
+      'Construimos una propuesta visual moderna apoyada en materiales promocionales, presencia digital y piezas gráficas diseñadas para transmitir precisión técnica y confianza empresarial.'
+    ],
+    quote: 'Soluciones técnicas respaldadas por una imagen corporativa sólida y moderna.',
+    gallery: [
+      { src: '/images/multecbaner.png', label: '01 · Presentación de Marca' },
+      { src: '/images/multec.png', label: '02 · Identidad Gráfica' },
+      { src: '/images/multecbaner.png', label: '03 · Piezas Digitales' }
+    ]
   },
   {
     id: 3,
+    slug: 'segmeco',
     title: 'SEGMECO',
+    client: 'SEGMECO',
+    year: '2026',
     category: '3D & Motion',
-    image: '/images/segmecobaner.png'
+    tags: ['3D & Motion', 'Diseño Gráfico', 'Comunicación Visual'],
+    image: '/images/segmecobaner.png',
+    theProject: [
+      'SEGMECO buscaba destacar sus servicios de mantenimiento industrial y comercial mediante piezas visuales dinámicas que explicaran su propuesta de valor de forma inmediata.'
+    ],
+    ourApproach: [
+      'Desarrollamos piezas gráficas de alto impacto visual y recursos promocionales enfocados en mostrar la calidad operativa de su equipo en campo.'
+    ],
+    quote: 'Comunicación visual de alto impacto para servicios industriales y comerciales.',
+    gallery: [
+      { src: '/images/segmecobaner.png', label: '01 · Campaña Visual' },
+      { src: '/images/segmeco.png', label: '02 · Logotipo SEGMECO' },
+      { src: '/images/segmecobaner.png', label: '03 · Material Corporativo' }
+    ]
   },
   {
     id: 4,
+    slug: 'francinny',
     title: 'FRANCINNY',
+    client: 'Francinny Luxury Nails',
+    year: '2026',
     category: 'Web',
-    image: '/images/francinnybaner.png'
+    tags: ['Web', 'Identidad Visual', 'Redes Sociales'],
+    image: '/images/francinnybaner.png',
+    theProject: [
+      'Francinny Luxury Nails necesitaba una estética elegante, minimalista y sofisticada que reflejara la exclusividad de sus servicios de cuidado y diseño de uñas.'
+    ],
+    ourApproach: [
+      'Creamos una identidad refinada y una experiencia visual coherente en sus canales digitales para atraer clientas que buscan atención personalizada y acabados de lujo.'
+    ],
+    quote: 'Elegancia y detalle en cada punto de contacto digital de la marca.',
+    gallery: [
+      { src: '/images/francinnybaner.png', label: '01 · Experiencia Digital' },
+      { src: '/images/francinny.png', label: '02 · Monograma Oficial' },
+      { src: '/images/francinnybaner.png', label: '03 · Sistema Visual' }
+    ]
   },
   {
     id: 5,
+    slug: 'umami',
     title: 'UMAMI',
+    client: 'UMAMI',
+    year: '2026',
     category: 'Branding',
-    image: '/images/umamibaner.png'
+    tags: ['Branding', 'Packaging', 'Diseño Publicitario'],
+    image: '/images/umamibaner.png',
+    theProject: [
+      'UMAMI buscaba construir una identidad gastronómica auténtica, cercana y memorable bajo el concepto “¡Sabor único como tú!”.'
+    ],
+    ourApproach: [
+      'Desarrollamos un logotipo con personalidad propia, tipografía expresiva y aplicaciones gráficas pensadas para despertar el apetito y destacar tanto en empaques como en redes sociales.'
+    ],
+    quote: 'Una marca gastronómica con carácter propio y sabor inolvidable.',
+    gallery: [
+      { src: '/images/umamibaner.png', label: '01 · Universo Gráfico' },
+      { src: '/images/umami.png', label: '02 · Identidad UMAMI' },
+      { src: '/images/umamibaner.png', label: '03 · Aplicaciones' }
+    ]
   },
   {
     id: 6,
+    slug: 'el-mundo-magico-de-alessia',
     title: 'EL MUNDO MAGICO DE ALESSIA',
+    client: 'El Mundo Mágico de Alessia',
+    year: '2026',
     category: 'Branding',
-    image: '/images/alessiabaner.png'
+    tags: ['Branding', 'Ilustración', 'Identidad Visual'],
+    image: '/images/alessiabaner.png',
+    theProject: [
+      'El Mundo Mágico de Alessia requería una identidad tierna, cálida y llena de sensibilidad que transmitiera el vínculo especial entre mamá y bebé.'
+    ],
+    ourApproach: [
+      'Diseñamos un isotipo ilustrado con trazos suaves y armónicos acompañado de una tipografía editorial delicada, logrando una marca emotiva y reconocible.'
+    ],
+    quote: 'Sensibilidad, ternura y cercanía traducidas en una identidad atemporal.',
+    gallery: [
+      { src: '/images/alessiabaner.png', label: '01 · Presentación de Marca' },
+      { src: '/images/alessia.png', label: '02 · Isotipo Ilustrado' },
+      { src: '/images/alessiabaner.png', label: '03 · Aplicaciones Visuales' }
+    ]
   },
   {
     id: 7,
+    slug: 'suzuki-motos',
     title: 'SUZUKI MOTOS',
+    client: 'Suzuki Motos',
+    year: '2026',
     category: 'Branding',
-    image: '/images/suzukibaner.png'
+    tags: ['Branding', 'Diseño Publicitario', 'Contenido Digital'],
+    image: '/images/suzukibaner.png',
+    theProject: [
+      'Suzuki Motos necesitaba piezas gráficas dinámicas y de alto impacto comercial para impulsar sus modelos y promociones dirigidas a los amantes de las dos ruedas.'
+    ],
+    ourApproach: [
+      'Desarrollamos composiciones visuales energéticas respetando los lineamientos oficiales de la marca y resaltando las prestaciones de cada motocicleta.'
+    ],
+    quote: 'Potencia visual y dinamismo alineados con el espíritu de la marca.',
+    gallery: [
+      { src: '/images/suzukibaner.png', label: '01 · Campaña Comercial' },
+      { src: '/images/suzuki.png', label: '02 · Marca Oficial' },
+      { src: '/images/suzukibaner.png', label: '03 · Piezas Promocionales' }
+    ]
   }
 ];
 
@@ -136,28 +250,22 @@ const PROCESS_STEPS = [
 export default function App() {
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
 
   const carouselRef = useRef(null);
+
+  // Detecta si se abrió ?proyecto=slug en la pestaña actual
+  const activeProjectFromUrl = useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('proyecto');
+    if (!slug) return null;
+    return PROJECTS.find((p) => p.slug === slug) || null;
+  }, []);
 
   const filteredProjects = useMemo(() => {
     return activeFilter === 'Todos'
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeFilter);
   }, [activeFilter]);
-
-  useEffect(() => {
-    if (!selectedProject) return;
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setSelectedProject(null);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject]);
 
   const scrollCarousel = (direction) => {
     if (!carouselRef.current) return;
@@ -170,30 +278,24 @@ export default function App() {
       (p) => p.title.toUpperCase() === (logo.projectTitle || logo.nombre).toUpperCase()
     );
 
-    const scrollToTarget = () => {
-      document.getElementById('portafolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-      if (matchedProject) {
-        setTimeout(() => {
-          const cardEl = document.getElementById(`proyecto-slide-${matchedProject.id}`);
-          if (cardEl) {
-            cardEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          }
-        }, 250);
-
-        setTimeout(() => {
-          setSelectedProject(matchedProject);
-        }, 550);
-      }
-    };
-
-    if (matchedProject && activeFilter !== 'Todos' && activeFilter !== matchedProject.category) {
-      setActiveFilter('Todos');
-      setTimeout(scrollToTarget, 60);
+    if (matchedProject) {
+      window.open(`?proyecto=${matchedProject.slug}`, '_blank', 'noopener,noreferrer');
     } else {
-      scrollToTarget();
+      document.getElementById('portafolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  // Si la pestaña tiene ?proyecto=..., renderiza la vista completa del proyecto
+  if (activeProjectFromUrl) {
+    return (
+      <ProjectDetailPage
+        project={activeProjectFromUrl}
+        whatsappUrl={WHATSAPP_URL}
+        mailtoUrl={MAILTO_URL}
+        facebookUrl={FACEBOOK_URL}
+      />
+    );
+  }
 
   return (
     <>
@@ -374,7 +476,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* PORTAFOLIO (CARRUSEL HORIZONTAL DESLIZABLE) */}
+        {/* PORTAFOLIO (CARRUSEL HORIZONTAL DESLIZABLE -> ABRE CASO DE ESTUDIO EN NUEVA PESTAÑA) */}
         <section id="portafolio" className="py-24 max-w-7xl mx-auto px-6 border-b border-slate-800/80">
           <header className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
             <div>
@@ -432,10 +534,12 @@ export default function App() {
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {filteredProjects.map((proj) => (
-              <article
+              <a
                 key={proj.id}
                 id={`proyecto-slide-${proj.id}`}
-                onClick={() => setSelectedProject(proj)}
+                href={`?proyecto=${proj.slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="snap-start flex-shrink-0 w-[85%] sm:w-[48%] lg:w-[32%] rounded-2xl border border-slate-800 bg-[#111827] hover:border-cyan-500/50 transition-all overflow-hidden flex flex-col justify-between cursor-pointer group"
               >
                 <figure className="aspect-video overflow-hidden bg-[#090D16]">
@@ -447,18 +551,11 @@ export default function App() {
                 </figure>
                 <footer className="p-5 flex items-center justify-between gap-4 border-t border-slate-800 bg-[#111827]">
                   <h3 className="text-lg font-bold text-slate-50 truncate">{proj.title}</h3>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedProject(proj);
-                    }}
-                    className="flex-shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 transition cursor-pointer"
-                  >
+                  <span className="flex-shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 group-hover:bg-cyan-500/20 transition">
                     Ver detalles
-                  </button>
+                  </span>
                 </footer>
-              </article>
+              </a>
             ))}
           </div>
         </section>
@@ -511,7 +608,6 @@ export default function App() {
         {/* CONTACTO DIRECTO */}
         <section id="contacto" className="bg-[#070b12] text-white px-6 py-20 md:py-24">
           <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
-            {/* Columna Izquierda: Logo Horizontal Oficial, Texto y Botones Neón */}
             <div className="max-w-[560px] w-full">
               <div className="inline-flex items-center gap-3.5 mb-8">
                 <img
@@ -534,67 +630,37 @@ export default function App() {
               </p>
 
               <div className="flex flex-col gap-3.5 w-full max-w-[340px]">
-                {/* Botón WhatsApp */}
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-5 h-5 shrink-0"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0" aria-hidden="true">
                     <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
                     <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
                   </svg>
                   <span>WhatsApp</span>
                 </a>
 
-                {/* Botón Correo */}
                 <a
                   href={MAILTO_URL}
                   className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-5 h-5 shrink-0"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0" aria-hidden="true">
                     <rect width="20" height="16" x="2" y="4" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                   <span>novacreativanic@outlook.com</span>
                 </a>
 
-                {/* Botón Facebook */}
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-5 h-5 shrink-0"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0" aria-hidden="true">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                   </svg>
                   <span>Nova Creativa en Facebook</span>
@@ -602,7 +668,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Columna Derecha: Síguenos */}
             <div className="flex flex-col items-start md:items-center pt-2">
               <span className="text-[0.95rem] font-bold text-white mb-6 md:mb-8">
                 Síguenos
@@ -613,16 +678,7 @@ export default function App() {
                   aria-label="Correo electrónico"
                   className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-6 h-6"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
                     <rect width="20" height="16" x="2" y="4" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
@@ -635,16 +691,7 @@ export default function App() {
                   aria-label="Facebook"
                   className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-6 h-6"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                   </svg>
                 </a>
@@ -656,16 +703,7 @@ export default function App() {
                   aria-label="WhatsApp"
                   className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-6 h-6"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
                     <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
                     <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
                   </svg>
@@ -684,53 +722,6 @@ export default function App() {
           <p>© 2026 Nova Creativa. Todos los derechos reservados.</p>
         </section>
       </footer>
-
-      {/* VENTANA FLOTANTE SUPERPUESTA DEL PROYECTO */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProject.title}
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl rounded-2xl bg-[#111827] border border-cyan-500/40 shadow-[0_0_50px_rgba(6,182,212,0.2)] overflow-hidden"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Cerrar ventana"
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#090D16]/90 border border-slate-700 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 transition cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="aspect-video w-full bg-[#090D16] overflow-hidden">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="w-full h-full object-contain"
-              />
-            </div>
-
-            <div className="p-6 flex items-center justify-between border-t border-slate-800">
-              <h3 className="text-2xl font-black text-slate-50">
-                {selectedProject.title}
-              </h3>
-
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
-              >
-                Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
