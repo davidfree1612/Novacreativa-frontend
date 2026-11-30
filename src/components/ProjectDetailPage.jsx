@@ -156,7 +156,7 @@ export default function ProjectDetailPage({
                     </section>
                 )}
 
-                {/* GALERÍA DEL PROYECTO (IMÁGENES COMPLETAS SIN RECORTE) */}
+                {/* GALERÍA DEL PROYECTO (IMÁGENES Y VIDEOS COMPLETOS SIN RECORTE) */}
                 <section className="max-w-6xl mx-auto px-6 py-24">
                     <span className="block text-xs font-bold uppercase tracking-[0.22em] text-cyan-400 mb-8">
                         Galería de piezas y entregables
@@ -165,23 +165,38 @@ export default function ProjectDetailPage({
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                         {(project.gallery || [
                             { src: project.image, label: '01 · Identidad Principal' }
-                        ]).map((item, index) => (
-                            <figure
-                                key={index}
-                                className="group rounded-2xl overflow-hidden border border-slate-800 bg-[#111827] hover:border-cyan-500/40 transition-all flex flex-col justify-between"
-                            >
-                                <div className="w-full h-80 sm:h-96 bg-[#090D16] p-3 flex items-center justify-center overflow-hidden">
-                                    <img
-                                        src={item.src}
-                                        alt={item.label}
-                                        className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
-                                    />
-                                </div>
-                                <figcaption className="px-4 py-3.5 border-t border-slate-800/90 bg-[#111827] text-xs font-semibold text-slate-300 tracking-wider">
-                                    {item.label}
-                                </figcaption>
-                            </figure>
-                        ))}
+                        ]).map((item, index) => {
+                            const isVideo =
+                                item.type === 'video' || item.src.toLowerCase().endsWith('.mp4');
+
+                            return (
+                                <figure
+                                    key={index}
+                                    className="group rounded-2xl overflow-hidden border border-slate-800 bg-[#111827] hover:border-cyan-500/40 transition-all flex flex-col justify-between"
+                                >
+                                    <div className="w-full h-80 sm:h-96 bg-[#090D16] p-3 flex items-center justify-center overflow-hidden">
+                                        {isVideo ? (
+                                            <video
+                                                src={item.src}
+                                                controls
+                                                playsInline
+                                                preload="metadata"
+                                                className="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"
+                                            />
+                                        ) : (
+                                            <img
+                                                src={item.src}
+                                                alt={item.label}
+                                                className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                                            />
+                                        )}
+                                    </div>
+                                    <figcaption className="px-4 py-3.5 border-t border-slate-800/90 bg-[#111827] text-xs font-semibold text-slate-300 tracking-wider">
+                                        {item.label}
+                                    </figcaption>
+                                </figure>
+                            );
+                        })}
                     </div>
                 </section>
 
