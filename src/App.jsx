@@ -72,18 +72,21 @@ const PROJECTS = [
     tags: ['Branding', 'Diseño Publicitario', 'Identidad Visual'],
     image: '/images/albuquerquebaner.jpg',
     theProject: [
-      'Autopartes Albuquerque necesitaba renovar su presencia visual y estructurar una línea gráfica comercial que comunicara confianza, disponibilidad de repuestos y respaldo técnico en el sector automotriz.',
-      'El reto principal consistió en unificar su fachada física y sus piezas promocionales bajo un lenguaje visual limpio, legible y de alto impacto.'
+      'Autopartes Albuquerque necesitaba estructurar una línea gráfica comercial sólida que comunicara confianza, disponibilidad inmediata de repuestos para equipo pesado y respaldo técnico en Nueva Guinea.',
+      'El reto consistió en diseñar piezas promocionales altamente legibles que destacaran cada línea de producto y facilitaran la cotización directa por WhatsApp.'
     ],
     ourApproach: [
-      'Diseñamos un sistema gráfico modular centrado en sus colores institucionales, rotulación exterior de alta visibilidad y plantillas publicitarias optimizadas para promociones de catálogo y redes sociales.',
-      'Con esta nueva estructura visual, la marca logró proyectar mayor solidez frente a talleres, flotillas y clientes finales.'
+      'Desarrollamos un sistema de flyers comerciales con identidad visual unificada, jerarquía clara de producto, ubicación de tienda y llamados directos a la acción.',
+      'Con este sistema gráfico, la marca logró proyectar orden, profesionalismo y recordación visual en cada publicación.'
     ],
     quote: 'Una identidad clara y comercial que posiciona cada repuesto con fuerza y respaldo.',
     gallery: [
-      { src: '/images/albuquerquebaner.jpg', label: '01 · Sistema Promocional' },
-      { src: '/images/albuquerque.png', label: '02 · Logotipo Oficial' },
-      { src: '/images/albuquerquebaner.jpg', label: '03 · Aplicación Comercial' }
+      { src: '/images/Flyer ubicacion.jpg', label: '01 · Flyer Ubicación de Tienda' },
+      { src: '/images/Flyer ubicacion 17112026.jpg', label: '02 · Fachada y Punto de Venta' },
+      { src: '/images/Focos CASCADIA.jpg', label: '03 · Campaña Focos Freightliner Cascadia' },
+      { src: '/images/Loderas para Camión.jpg', label: '04 · Campaña Loderas para Camión' },
+      { src: '/images/Antenas Camiones.jpg', label: '05 · Campaña Antenas Triple Resorte' },
+      { src: '/images/FILTROS DE AIRE.jpg', label: '06 · Catálogo Filtros de Aire' }
     ]
   },
   {
@@ -93,41 +96,44 @@ const PROJECTS = [
     client: 'MULTEC',
     year: '2026',
     category: 'Web',
-    tags: ['Web', 'Branding', 'Diseño Publicitario'],
+    tags: ['Branding', 'Diseño Publicitario', 'Comunicación Comercial'],
     image: '/images/multecbaner.png',
     theProject: [
-      'MULTEC requería fortalecer su presencia corporativa y comercial para presentar sus servicios técnicos y soluciones especializadas de manera clara y profesional.'
+      'MULTEC requería fortalecer su comunicación comercial en Nueva Guinea y Ciudad El Rama para promover tanto la venta de equipos de climatización como sus servicios técnicos de mantenimiento preventivo.'
     ],
     ourApproach: [
-      'Construimos una propuesta visual moderna apoyada en materiales promocionales, presencia digital y piezas gráficas diseñadas para transmitir precisión técnica y confianza empresarial.'
+      'Construimos una serie de piezas publicitarias educativas y comerciales con paleta azul y amarilla institucional, destacando beneficios técnicos y líneas directas de atención por sucursal.'
     ],
     quote: 'Soluciones técnicas respaldadas por una imagen corporativa sólida y moderna.',
     gallery: [
-      { src: '/images/multecbaner.png', label: '01 · Presentación de Marca' },
-      { src: '/images/multec.png', label: '02 · Identidad Gráfica' },
-      { src: '/images/multecbaner.png', label: '03 · Piezas Digitales' }
+      { src: '/images/FLyer Tipo de Aire 16092026.jpg', label: '01 · Guía de Capacidad Ideal' },
+      { src: '/images/Aire Tipo Cassette 15112026.jpg', label: '02 · Campaña Aire Tipo Cassette' },
+      { src: '/images/Flyer 09092026.jpg', label: '03 · Mantenimiento Preventivo' },
+      { src: '/images/Flyer 22102026.jpg', label: '04 · Portafolio de Climatización' },
+      { src: '/images/TIenda Rama.jpg', label: '05 · Sucursal Ciudad El Rama' }
     ]
   },
   {
     id: 3,
     slug: 'segmeco',
     title: 'SEGMECO',
-    client: 'SEGMECO',
+    client: 'SEGMECO · Servicios Generales de Mantenimiento y Comercial',
     year: '2026',
     category: '3D & Motion',
-    tags: ['3D & Motion', 'Diseño Gráfico', 'Comunicación Visual'],
+    tags: ['Diseño Gráfico', 'Comunicación Corporativa', 'Publicidad'],
     image: '/images/segmecobaner.png',
     theProject: [
-      'SEGMECO buscaba destacar sus servicios de mantenimiento industrial y comercial mediante piezas visuales dinámicas que explicaran su propuesta de valor de forma inmediata.'
+      'SEGMECO buscaba posicionar sus servicios especializados en sistemas eléctricos, climatización y refrigeración comercial mediante piezas visuales claras y confiables.'
     ],
     ourApproach: [
-      'Desarrollamos piezas gráficas de alto impacto visual y recursos promocionales enfocados en mostrar la calidad operativa de su equipo en campo.'
+      'Diseñamos una línea gráfica corporativa combinando fotografía real de campo con infografías de servicios, resaltando precisión técnica, seguridad y atención en Nueva Guinea y El Rama.'
     ],
     quote: 'Comunicación visual de alto impacto para servicios industriales y comerciales.',
     gallery: [
-      { src: '/images/segmecobaner.png', label: '01 · Campaña Visual' },
-      { src: '/images/segmeco.png', label: '02 · Logotipo SEGMECO' },
-      { src: '/images/segmecobaner.png', label: '03 · Material Corporativo' }
+      { src: '/images/FLYEYR SISTEMAS ELECTRICOS2.jpg', label: '01 · Diseño de Sistemas Eléctricos' },
+      { src: '/images/Flyer 09112026.jpg', label: '02 · Diagnóstico y Climatización' },
+      { src: '/images/Flyer SEGMECO Aires Fogel.jpg', label: '03 · Venta e Instalación Fogel' },
+      { src: '/images/Flyeyr Tipos de Aire 24112026.jpg', label: '04 · Asesoría en Equipos de Aire' }
     ]
   },
   {
@@ -137,41 +143,42 @@ const PROJECTS = [
     client: 'Francinny Luxury Nails',
     year: '2026',
     category: 'Web',
-    tags: ['Web', 'Identidad Visual', 'Redes Sociales'],
+    tags: ['Branding', 'Identidad Visual', 'Papelería y Packaging'],
     image: '/images/francinnybaner.png',
     theProject: [
-      'Francinny Luxury Nails necesitaba una estética elegante, minimalista y sofisticada que reflejara la exclusividad de sus servicios de cuidado y diseño de uñas.'
+      'Francinny Luxury Nails necesitaba construir una identidad visual sofisticada, femenina y exclusiva que elevara la percepción de lujo en cada detalle de su salón.'
     ],
     ourApproach: [
-      'Creamos una identidad refinada y una experiencia visual coherente en sus canales digitales para atraer clientas que buscan atención personalizada y acabados de lujo.'
+      'Creamos un monograma estilizado con tipografía editorial de alto contraste y una paleta en tonos magenta profundo y rosa empolvado, aplicada en rotulación exterior, papelería corporativa, empaques e indumentaria.'
     ],
-    quote: 'Elegancia y detalle en cada punto de contacto digital de la marca.',
+    quote: 'Elegancia y detalle en cada punto de contacto físico y visual de la marca.',
     gallery: [
-      { src: '/images/francinnybaner.png', label: '01 · Experiencia Digital' },
-      { src: '/images/francinny.png', label: '02 · Monograma Oficial' },
-      { src: '/images/francinnybaner.png', label: '03 · Sistema Visual' }
+      { src: '/images/Rótulo de lujo Francinny Nails.png', label: '01 · Rotulación Exterior 3D' },
+      { src: '/images/Tarjetas de lujo Francinny Nails.png', label: '02 · Tarjetas de Presentación' },
+      { src: '/images/Bolsita de lujo Francinny Nails.png', label: '03 · Packaging y Bolsa Boutique' },
+      { src: '/images/Delantal magenta de salón de uñas de lujo.png', label: '04 · Indumentaria de Salón' }
     ]
   },
   {
     id: 5,
     slug: 'umami',
     title: 'UMAMI',
-    client: 'UMAMI',
+    client: 'UMAMI · ¡Sabor único como tú!',
     year: '2026',
     category: 'Branding',
-    tags: ['Branding', 'Packaging', 'Diseño Publicitario'],
+    tags: ['Branding', 'Identidad Visual', 'Packaging y Merchandising'],
     image: '/images/umamibaner.png',
     theProject: [
-      'UMAMI buscaba construir una identidad gastronómica auténtica, cercana y memorable bajo el concepto “¡Sabor único como tú!”.'
+      'UMAMI buscaba una identidad gastronómica fresca, divertida y memorable bajo el eslogan “¡Sabor único como tú!”, capaz de conectar con un público joven y destacar en punto de venta.'
     ],
     ourApproach: [
-      'Desarrollamos un logotipo con personalidad propia, tipografía expresiva y aplicaciones gráficas pensadas para despertar el apetito y destacar tanto en empaques como en redes sociales.'
+      'Desarrollamos un logotipo ilustrado con tipografía orgánica y detalles culinarios, acompañado de un sistema de aplicaciones en rótulos, uniformes, tazas y vasos promocionales.'
     ],
     quote: 'Una marca gastronómica con carácter propio y sabor inolvidable.',
     gallery: [
-      { src: '/images/umamibaner.png', label: '01 · Universo Gráfico' },
-      { src: '/images/umami.png', label: '02 · Identidad UMAMI' },
-      { src: '/images/umamibaner.png', label: '03 · Aplicaciones' }
+      { src: '/images/Entregables UMAMI_Logo con Slogan.jpg', label: '01 · Logotipo Principal con Slogan' },
+      { src: '/images/Entregables UMAMI_Logo Sin Slogan.png', label: '02 · Logotipo Versión Limpia' },
+      { src: '/images/Entregables UMAMI_Isotipo.png', label: '03 · Isotipo Oficial UMAMI' }
     ]
   },
   {
@@ -200,22 +207,24 @@ const PROJECTS = [
     id: 7,
     slug: 'suzuki-motos',
     title: 'SUZUKI MOTOS',
-    client: 'Suzuki Motos',
+    client: 'Suzuki Motos Caribe Sur',
     year: '2026',
     category: 'Branding',
-    tags: ['Branding', 'Diseño Publicitario', 'Contenido Digital'],
+    tags: ['Branding', 'Diseño Publicitario', 'Campaña Digital'],
     image: '/images/suzukibaner.png',
     theProject: [
-      'Suzuki Motos necesitaba piezas gráficas dinámicas y de alto impacto comercial para impulsar sus modelos y promociones dirigidas a los amantes de las dos ruedas.'
+      'Suzuki Motos Caribe Sur necesitaba una campaña visual de alto impacto para impulsar la línea DR 150 en Nueva Guinea y San Carlos, conectando con el espíritu todo terreno de la región.'
     ],
     ourApproach: [
-      'Desarrollamos composiciones visuales energéticas respetando los lineamientos oficiales de la marca y resaltando las prestaciones de cada motocicleta.'
+      'Creamos composiciones fotográficas dinámicas integrando puntos emblemáticos del Caribe Sur y Río San Juan, destacando especificaciones técnicas y opciones de financiamiento.'
     ],
-    quote: 'Potencia visual y dinamismo alineados con el espíritu de la marca.',
+    quote: 'Potencia visual y dinamismo alineados con el espíritu todo terreno de la DR 150.',
     gallery: [
-      { src: '/images/suzukibaner.png', label: '01 · Campaña Comercial' },
-      { src: '/images/suzuki.png', label: '02 · Marca Oficial' },
-      { src: '/images/suzukibaner.png', label: '03 · Piezas Promocionales' }
+      { src: '/images/Suzuki Motos NG 2712026.jpg', label: '01 · Lanzamiento DR 150 Nueva Guinea' },
+      { src: '/images/Flyer SC.jpg', label: '02 · Campaña DR 150 San Carlos' },
+      { src: '/images/SUZUKI DR 150 1.jpg', label: '03 · Serie Sentí Cada Terreno' },
+      { src: '/images/SUZUKI DR 150 2.jpg', label: '04 · Serie Explorá Nuevos Caminos' },
+      { src: '/images/SUZUKI DR 150 3.jpg', label: '05 · Serie Movete Sin Límites' }
     ]
   }
 ];
@@ -253,7 +262,6 @@ export default function App() {
 
   const carouselRef = useRef(null);
 
-  // Detecta si se abrió ?proyecto=slug en la pestaña actual
   const activeProjectFromUrl = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('proyecto');
@@ -285,7 +293,6 @@ export default function App() {
     }
   };
 
-  // Si la pestaña tiene ?proyecto=..., renderiza la vista completa del proyecto
   if (activeProjectFromUrl) {
     return (
       <ProjectDetailPage

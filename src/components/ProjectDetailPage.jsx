@@ -9,7 +9,6 @@ export default function ProjectDetailPage({
     if (!project) return null;
 
     const handleBackToProjects = (e) => {
-        // Si fue abierto en una pestaña nueva con window.opener, vuelve o navega al portafolio
         e.preventDefault();
         window.location.href = '/#portafolio';
     };
@@ -105,13 +104,13 @@ export default function ProjectDetailPage({
                     </div>
                 </section>
 
-                {/* IMAGEN PRINCIPAL PANORÁMICA */}
+                {/* IMAGEN PRINCIPAL PANORÁMICA COMPLETA SIN RECORTE */}
                 <section className="max-w-5xl mx-auto px-6 pb-20">
-                    <div className="rounded-3xl overflow-hidden border border-slate-800 bg-[#0d1320] shadow-[0_0_50px_rgba(6,182,212,0.12)]">
+                    <div className="rounded-3xl overflow-hidden border border-slate-800 bg-[#0d1320] shadow-[0_0_50px_rgba(6,182,212,0.12)] flex items-center justify-center">
                         <img
                             src={project.image}
                             alt={project.title}
-                            className="w-full max-h-[620px] object-cover"
+                            className="w-full max-h-[620px] object-contain"
                         />
                     </div>
                 </section>
@@ -131,7 +130,10 @@ export default function ProjectDetailPage({
                         </div>
                     </div>
 
-                    <div>
+                    <div className="border-t border-slate-800/80 pt-16">
+                        <span className="block text-xs font-bold uppercase tracking-[0.22em] text-cyan-400 mb-3">
+                            Nuestro enfoque
+                        </span>
                         <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tight">
                             Nuestra propuesta
                         </h2>
@@ -154,28 +156,28 @@ export default function ProjectDetailPage({
                     </section>
                 )}
 
-                {/* GALERÍA DEL PROYECTO */}
-                <section className="max-w-5xl mx-auto px-6 py-24">
+                {/* GALERÍA DEL PROYECTO (IMÁGENES COMPLETAS SIN RECORTE) */}
+                <section className="max-w-6xl mx-auto px-6 py-24">
                     <span className="block text-xs font-bold uppercase tracking-[0.22em] text-cyan-400 mb-8">
-                        Galería
+                        Galería de piezas y entregables
                     </span>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                         {(project.gallery || [
-                            { src: project.image, label: '01 · Identidad Principal' },
-                            { src: project.image, label: '02 · Aplicación Gráfica' },
-                            { src: project.image, label: '03 · Sistema Digital' }
+                            { src: project.image, label: '01 · Identidad Principal' }
                         ]).map((item, index) => (
                             <figure
                                 key={index}
-                                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-slate-800 bg-[#111827] flex items-center justify-center"
+                                className="group rounded-2xl overflow-hidden border border-slate-800 bg-[#111827] hover:border-cyan-500/40 transition-all flex flex-col justify-between"
                             >
-                                <img
-                                    src={item.src}
-                                    alt={item.label}
-                                    className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-                                />
-                                <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#070b12] via-[#070b12]/70 to-transparent text-xs font-semibold text-slate-300 tracking-wider">
+                                <div className="w-full h-80 sm:h-96 bg-[#090D16] p-3 flex items-center justify-center overflow-hidden">
+                                    <img
+                                        src={item.src}
+                                        alt={item.label}
+                                        className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                                    />
+                                </div>
+                                <figcaption className="px-4 py-3.5 border-t border-slate-800/90 bg-[#111827] text-xs font-semibold text-slate-300 tracking-wider">
                                     {item.label}
                                 </figcaption>
                             </figure>
@@ -183,7 +185,7 @@ export default function ProjectDetailPage({
                     </div>
                 </section>
 
-                {/* SECCIÓN DE CONTACTO (MISMA ESTÉTICA NOVA CREATIVA) */}
+                {/* SECCIÓN DE CONTACTO */}
                 <section
                     id="contacto-proyecto"
                     className="bg-[#070b12] text-white px-6 py-20 md:py-24 border-t border-slate-800/80"
