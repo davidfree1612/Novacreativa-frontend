@@ -1,4 +1,65 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
+
+function VideoCardWithPoster({ item }) {
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    return (
+        <figure className="group rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#111827] shadow-[0_0_35px_rgba(6,182,212,0.12)] flex flex-col justify-between">
+            <div className="relative w-full aspect-[4/5] bg-[#090D16] flex items-center justify-center overflow-hidden">
+                {!isPlaying ? (
+                    <button
+                        type="button"
+                        onClick={() => setIsPlaying(true)}
+                        aria-label={`Reproducir ${item.label}`}
+                        className="relative w-full h-full flex items-center justify-center cursor-pointer group/btn focus:outline-none"
+                    >
+                        {item.poster ? (
+                            <img
+                                src={item.poster}
+                                alt={item.label}
+                                className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover/btn:scale-[1.03]"
+                            />
+                        ) : (
+                            <video
+                                src={item.src}
+                                preload="metadata"
+                                muted
+                                playsInline
+                                className="w-full h-full object-contain p-2"
+                            />
+                        )}
+
+                        {/* Capa oscura sutil + Botón Play central */}
+                        <div className="absolute inset-0 bg-slate-950/35 group-hover/btn:bg-slate-950/20 transition-colors flex items-center justify-center">
+                            <span className="w-16 h-16 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-[0_0_30px_rgba(6,182,212,0.65)] group-hover/btn:scale-110 transition-transform duration-300">
+                                <Play className="w-7 h-7 fill-white ml-1" />
+                            </span>
+                        </div>
+                    </button>
+                ) : (
+                    <video
+                        src={item.src}
+                        poster={item.poster}
+                        controls
+                        autoPlay
+                        playsInline
+                        className="w-full h-full object-contain bg-black"
+                    />
+                )}
+            </div>
+
+            <figcaption className="px-4 py-3.5 border-t border-slate-800/90 bg-[#111827] flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-200 tracking-wider">
+                    {item.label}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                    Video
+                </span>
+            </figcaption>
+        </figure>
+    );
+}
 
 export default function ProjectDetailPage({
     project,
@@ -12,6 +73,17 @@ export default function ProjectDetailPage({
         e.preventDefault();
         window.location.href = '/#portafolio';
     };
+
+    const galleryItems = project.gallery || [
+        { src: project.image, label: '01 · Identidad Principal' }
+    ];
+
+    const imageItems = galleryItems.filter(
+        (item) => item.type !== 'video' && !item.src.toLowerCase().endsWith('.mp4')
+    );
+    const videoItems = galleryItems.filter(
+        (item) => item.type === 'video' || item.src.toLowerCase().endsWith('.mp4')
+    );
 
     return (
         <div className="min-h-screen bg-[#070b12] text-slate-50 selection:bg-cyan-500 selection:text-slate-950">
@@ -156,47 +228,54 @@ export default function ProjectDetailPage({
                     </section>
                 )}
 
-                {/* GALERÍA DEL PROYECTO (IMÁGENES Y VIDEOS COMPLETOS SIN RECORTE) */}
-                <section className="max-w-6xl mx-auto px-6 py-24">
+                {/* GALERÍA DEL PROYECTO (FLYERS A LA IZQUIERDA + VIDEO DESTACADO A LA DERECHA) */}
+                <section className="max-w-7xl mx-auto px-6 py-24">
                     <span className="block text-xs font-bold uppercase tracking-[0.22em] text-cyan-400 mb-8">
                         Galería de piezas y entregables
                     </span>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-                        {(project.gallery || [
-                            { src: project.image, label: '01 · Identidad Principal' }
-                        ]).map((item, index) => {
-                            const isVideo =
-                                item.type === 'video' || item.src.toLowerCase().endsWith('.mp4');
-
-                            return (
+                    <div
+                        className={
+                            videoItems.length > 0
+                                ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'
+                                : 'block'
+                        }
+                    >
+                        {/* COLUMNA IZQUIERDA: PIEZAS GRÁFICAS */}
+                        <div
+                            className={
+                                videoItems.length > 0
+                                    ? 'lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5'
+                                    : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+                            }
+                        >
+                            {imageItems.map((item, index) => (
                                 <figure
                                     key={index}
                                     className="group rounded-2xl overflow-hidden border border-slate-800 bg-[#111827] hover:border-cyan-500/40 transition-all flex flex-col justify-between"
                                 >
-                                    <div className="w-full h-80 sm:h-96 bg-[#090D16] p-3 flex items-center justify-center overflow-hidden">
-                                        {isVideo ? (
-                                            <video
-                                                src={item.src}
-                                                controls
-                                                playsInline
-                                                preload="metadata"
-                                                className="max-w-full max-h-full w-auto h-auto object-contain rounded-lg"
-                                            />
-                                        ) : (
-                                            <img
-                                                src={item.src}
-                                                alt={item.label}
-                                                className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
-                                            />
-                                        )}
+                                    <div className="w-full h-72 sm:h-80 bg-[#090D16] p-3 flex items-center justify-center overflow-hidden">
+                                        <img
+                                            src={item.src}
+                                            alt={item.label}
+                                            className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                                        />
                                     </div>
-                                    <figcaption className="px-4 py-3.5 border-t border-slate-800/90 bg-[#111827] text-xs font-semibold text-slate-300 tracking-wider">
+                                    <figcaption className="px-4 py-3 border-t border-slate-800/90 bg-[#111827] text-xs font-semibold text-slate-300 tracking-wider">
                                         {item.label}
                                     </figcaption>
                                 </figure>
-                            );
-                        })}
+                            ))}
+                        </div>
+
+                        {/* COLUMNA DERECHA: SPOT / VIDEO CON MINIATURA Y BOTÓN PLAY CENTRAL */}
+                        {videoItems.length > 0 && (
+                            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+                                {videoItems.map((videoItem, idx) => (
+                                    <VideoCardWithPoster key={idx} item={videoItem} />
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </section>
 

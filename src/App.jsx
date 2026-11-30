@@ -87,7 +87,11 @@ const PROJECTS = [
       { src: '/images/Loderas para Camión.jpg', label: '04 · Campaña Loderas para Camión' },
       { src: '/images/Antenas Camiones.jpg', label: '05 · Campaña Antenas Triple Resorte' },
       { src: '/images/FILTROS DE AIRE.jpg', label: '06 · Catálogo Filtros de Aire' },
-      { src: '/images/albuquerque-spot.mp4', label: '07 · Spot Publicitario Autopartes Albuquerque' }
+      {
+        src: '/images/albuquerque-spot.mp4',
+        poster: '/images/Flyer ubicacion 17112026.jpg',
+        label: '07 · Spot Publicitario Autopartes Albuquerque'
+      }
     ]
   },
   {
@@ -135,7 +139,11 @@ const PROJECTS = [
       { src: '/images/Flyer 09112026.jpg', label: '02 · Diagnóstico y Climatización' },
       { src: '/images/Flyer SEGMECO Aires Fogel.jpg', label: '03 · Venta e Instalación Fogel' },
       { src: '/images/Flyeyr Tipos de Aire 24112026.jpg', label: '04 · Asesoría en Equipos de Aire' },
-      { src: '/images/segmeco-video.mp4', label: '05 · ¿De qué trata SEGMECO?' }
+      {
+        src: '/images/segmeco-video.mp4',
+        poster: '/images/Flyer 09112026.jpg',
+        label: '05 · ¿De qué trata SEGMECO?'
+      }
     ]
   },
   {
