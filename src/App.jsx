@@ -511,24 +511,19 @@ export default function App() {
         {/* CONTACTO DIRECTO */}
         <section id="contacto" className="bg-[#070b12] text-white px-6 py-20 md:py-24">
           <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
-            {/* Columna Izquierda: Logo, Texto y Botones Neón */}
+            {/* Columna Izquierda: Logo Horizontal Oficial, Texto y Botones Neón */}
             <div className="max-w-[560px] w-full">
-              <div
-                aria-label="Nova Creativa"
-                className="w-[68px] h-[68px] rounded-2xl bg-[#0e1522] border border-sky-400/20 shadow-[0_0_28px_rgba(0,168,232,0.14)] flex items-center justify-center mb-8"
-              >
-                <svg viewBox="0 0 100 100" fill="none" className="w-11 h-11" aria-hidden="true">
-                  <path
-                    d="M16 65C9 44 25 20 53 16C79 12 91 31 85 50C81 62 67 68 53 67C64 63 72 54 73 43C74 29 62 23 47 26C26 30 15 47 16 65Z"
-                    fill="#00A8E8"
-                  />
-                  <path
-                    d="M87 44C93 66 76 87 48 88C24 89 13 71 21 51C26 39 39 32 54 32C66 32 74 40 71 51C68 62 56 69 40 67C51 64 59 58 61 50C63 42 56 38 47 39C33 41 26 53 29 65C33 77 48 80 63 75C76 70 84 58 87 44Z"
-                    fill="#00A8E8"
-                  />
-                  <circle cx="50" cy="51" r="9.5" fill="#00A8E8" />
-                  <path d="M47.5 46.8L54.8 51L47.5 55.2V46.8Z" fill="#FFFFFF" />
-                </svg>
+              <div className="inline-flex items-center gap-3.5 mb-8">
+                <img
+                  src="/images/nova-logo.png"
+                  alt="Isotipo NovaCreativa"
+                  className="h-12 md:h-14 w-auto object-contain"
+                />
+                <img
+                  src="/images/nova-letras.png"
+                  alt="NovaCreativa"
+                  className="h-9 md:h-10 w-auto object-contain brightness-0 invert"
+                />
               </div>
 
               <h2 className="text-3xl md:text-[2.35rem] font-extrabold leading-[1.18] tracking-tight text-white mb-4">
