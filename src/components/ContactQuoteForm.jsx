@@ -16,13 +16,6 @@ const SERVICE_OPTIONS = [
     'Paquete Integral / Varios servicios'
 ];
 
-const BUDGET_OPTIONS = [
-    '500 - 1,000 USD',
-    '1,000 - 1,500 USD',
-    '1,500 - 3,000 USD',
-    'Más de 3,000 USD'
-];
-
 export default function ContactQuoteForm({ defaultService = '' }) {
     const [formData, setFormData] = useState({
         nombre: '',
@@ -31,7 +24,6 @@ export default function ContactQuoteForm({ defaultService = '' }) {
         telefono: '',
         cargo: '',
         servicio: defaultService,
-        presupuesto: '',
         mensaje: ''
     });
 
@@ -52,7 +44,6 @@ export default function ContactQuoteForm({ defaultService = '' }) {
             formData.telefono ? `*Teléfono:* +505 ${formData.telefono}` : null,
             `*Cargo:* ${formData.cargo}`,
             `*Servicio de interés:* ${formData.servicio}`,
-            `*Presupuesto estimado:* ${formData.presupuesto}`,
             `*Acerca del proyecto:* ${formData.mensaje}`
         ]
             .filter(Boolean)
@@ -143,7 +134,6 @@ export default function ContactQuoteForm({ defaultService = '' }) {
                     </label>
                     <div className="flex items-center rounded-xl bg-[#0d1320] border border-slate-700/80 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all overflow-hidden">
                         <span className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-slate-800/70 border-r border-slate-700/80 text-xs font-semibold text-slate-200 select-none shrink-0">
-                            <span aria-hidden="true">🇳🇮</span>
                             <span>+505</span>
                         </span>
                         <input
@@ -207,31 +197,7 @@ export default function ContactQuoteForm({ defaultService = '' }) {
                 </select>
             </div>
 
-            {/* FILA 5: PRESUPUESTO */}
-            <div>
-                <label htmlFor="quote-presupuesto" className={labelBaseClass}>
-                    ¿Cuál es tu presupuesto? <span className="text-cyan-400">*</span>
-                </label>
-                <select
-                    id="quote-presupuesto"
-                    name="presupuesto"
-                    required
-                    value={formData.presupuesto}
-                    onChange={handleChange}
-                    className={`${inputBaseClass} cursor-pointer`}
-                >
-                    <option value="" disabled className="bg-[#0d1320] text-slate-400">
-                        - Opciones -
-                    </option>
-                    {BUDGET_OPTIONS.map((budget) => (
-                        <option key={budget} value={budget} className="bg-[#0d1320] text-slate-100">
-                            {budget}
-                        </option>
-                    ))}
-                </select>
-            </div>
-
-            {/* FILA 6: HÁBLANOS ACERCA DE TU PROYECTO */}
+            {/* FILA 5: HÁBLANOS ACERCA DE TU PROYECTO */}
             <div>
                 <label htmlFor="quote-mensaje" className={labelBaseClass}>
                     Háblanos acerca de tu proyecto <span className="text-cyan-400">*</span>

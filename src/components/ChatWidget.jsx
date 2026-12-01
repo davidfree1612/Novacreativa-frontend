@@ -1,0 +1,191 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const AGENCY_WHATSAPP_NUMBER = "50582241088";
+
+const INITIAL_MESSAGES = [
+    {
+        role: "assistant",
+        content: "¡Hola! Soy Nova, el asistente de NovaCreativa. Cuéntame qué idea o proyecto tienes en mente.",
+    },
+];
+
+export default function ChatWidget() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [messages, setMessages] = useState(INITIAL_MESSAGES);
+    const [input, setInput] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    const [errorMsg, setErrorMsg] = useState("");
+    const listEndRef = useRef(null);
+
+    useEffect(() => {
+        if (isOpen) {
+            listEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [messages, isLoading, isOpen]);
+
+    const isIdeaReadyForQuote = useMemo(() => {
+        const userMessages = messages.filter((m) => m.role === "user");
+        const assistantMessages = messages.filter((m) => m.role === "assistant");
+        const lastAssistantText = (assistantMessages[assistantMessages.length - 1]?.content || "").toLowerCase();
+        const mentionsQuoteOrSummary =
+            lastAssistantText.includes("cotiz") ||
+            lastAssistantText.includes("resumen") ||
+            lastAssistantText.includes("whatsapp") ||
+            lastAssistantText.includes("propuesta");
+
+        return userMessages.length >= 2 || (userMessages.length >= 1 && mentionsQuoteOrSummary);
+    }, [messages]);
+
+    const whatsappHref = useMemo(() => {
+        const recentTranscript = messages
+            .slice(-10)
+            .map((m) => `${m.role === "user" ? "Cliente" : "Nova"}: ${m.content}`)
+            .join("\n");
+
+        const text = [
+            "Hola NovaCreativa, aquí está el resumen de mi consulta desde el chat web:",
+            "",
+            recentTranscript,
+        ].join("\n");
+
+        return `https://wa.me/${AGENCY_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }, [messages]);
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        const text = input.trim();
+        if (!text || isLoading) return;
+
+        const nextMessages = [...messages, { role: "user", content: text }];
+        setMessages(nextMessages);
+        setInput("");
+        setErrorMsg("");
+        setIsLoading(true);
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/chat`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ messages: nextMessages }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "No se pudo obtener respuesta.");
+            }
+
+            setMessages((prev) => [
+                ...prev,
+                { role: "assistant", content: data.reply || "Sin respuesta del asistente." },
+            ]);
+        } catch (err) {
+            setErrorMsg(err.message || "Error de conexión con el servidor.");
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    return (
+        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 font-sans">
+            {isOpen && (
+                <div className="mb-3 flex h-[78vh] max-h-[calc(100vh-5.5rem)] w-[calc(100vw-2rem)] sm:w-[390px] flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 text-slate-100 shadow-2xl">
+                    <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-3">
+                        <div>
+                            <p className="text-sm font-semibold text-white">Nova</p>
+                            <p className="text-xs text-emerald-400">En línea</p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setIsOpen(false)}
+                            aria-label="Cerrar chat"
+                            className="rounded-lg px-2 py-1 text-sm text-slate-400 transition hover:bg-slate-800 hover:text-white cursor-pointer"
+                        >
+                            ✕
+                        </button>
+                    </div>
+
+                    <div className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3 text-sm">
+                        {messages.map((msg, idx) => {
+                            const isUser = msg.role === "user";
+                            return (
+                                <div
+                                    key={idx}
+                                    className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+                                >
+                                    <div
+                                        className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 leading-relaxed ${isUser
+                                            ? "bg-blue-600 text-white"
+                                            : "bg-slate-800 text-slate-100"
+                                            }`}
+                                    >
+                                        {msg.content}
+                                    </div>
+                                </div>
+                            );
+                        })}
+
+                        {isLoading && (
+                            <div className="flex justify-start">
+                                <div className="rounded-2xl bg-slate-800 px-3.5 py-2 text-xs text-slate-300">
+                                    Escribiendo...
+                                </div>
+                            </div>
+                        )}
+
+                        {errorMsg && (
+                            <div className="rounded-xl border border-red-500/40 bg-red-950/60 px-3 py-2 text-xs text-red-200">
+                                {errorMsg}
+                            </div>
+                        )}
+
+                        <div ref={listEndRef} />
+                    </div>
+
+                    {isIdeaReadyForQuote && (
+                        <div className="border-t border-slate-800 bg-slate-900/95 px-3 py-2">
+                            <a
+                                href={whatsappHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow transition hover:from-cyan-400 hover:to-blue-500"
+                            >
+                                <span>Enviar información de cotización a WhatsApp</span>
+                            </a>
+                        </div>
+                    )}
+
+                    <form
+                        onSubmit={handleSubmit}
+                        className="flex items-center gap-2 border-t border-slate-800 bg-slate-950 p-3"
+                    >
+                        <input
+                            type="text"
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            placeholder="Escribe tu consulta..."
+                            disabled={isLoading}
+                            className="flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none disabled:opacity-60"
+                        />
+                        <button
+                            type="submit"
+                            disabled={isLoading || !input.trim()}
+                            className="rounded-xl bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                        >
+                            Enviar
+                        </button>
+                    </form>
+                </div>
+            )}
+
+            <button
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                className="ml-auto flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-blue-500 cursor-pointer"
+            >
+                <span>{isOpen ? "Ocultar chat" : "Chat Nova"}</span>
+            </button>
+        </div>
+    );
+}

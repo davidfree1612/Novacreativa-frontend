@@ -2,6 +2,7 @@ import { useState, useRef, useMemo } from 'react';
 import LogosMarquee from './components/LogosMarquee';
 import ProjectDetailPage from './components/ProjectDetailPage';
 import ContactQuoteForm from './components/ContactQuoteForm';
+import ChatWidget from './components/ChatWidget';
 import {
   Palette,
   Globe,
@@ -31,7 +32,7 @@ const WHATSAPP_URL =
   'https://wa.me/50582241088?text=' +
   encodeURIComponent('Hola Nova Creativa, me gustaría cotizar un proyecto.');
 
-const MAILTO_URL = 'mailto:novacreativanic@outlook.com';
+const MAILTO_URL = 'mailto:novacreativanic@gmail.com';
 
 const FACEBOOK_URL = 'https://www.facebook.com/share/1BL7ksVmL4/?mibextid=wwXIfr';
 
@@ -306,12 +307,15 @@ export default function App() {
 
   if (activeProjectFromUrl) {
     return (
-      <ProjectDetailPage
-        project={activeProjectFromUrl}
-        whatsappUrl={WHATSAPP_URL}
-        mailtoUrl={MAILTO_URL}
-        facebookUrl={FACEBOOK_URL}
-      />
+      <>
+        <ProjectDetailPage
+          project={activeProjectFromUrl}
+          whatsappUrl={WHATSAPP_URL}
+          mailtoUrl={MAILTO_URL}
+          facebookUrl={FACEBOOK_URL}
+        />
+        <ChatWidget />
+      </>
     );
   }
 
@@ -670,7 +674,7 @@ export default function App() {
                     <rect width="20" height="16" x="2" y="4" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
-                  <span>novacreativanic@outlook.com</span>
+                  <span>novacreativanic@gmail.com</span>
                 </a>
 
                 <a
@@ -747,6 +751,8 @@ export default function App() {
           <p>© 2026 Nova Creativa. Todos los derechos reservados.</p>
         </section>
       </footer>
+
+      <ChatWidget />
     </>
   );
 }
