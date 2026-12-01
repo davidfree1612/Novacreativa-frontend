@@ -1,6 +1,7 @@
 import { useState, useRef, useMemo } from 'react';
 import LogosMarquee from './components/LogosMarquee';
 import ProjectDetailPage from './components/ProjectDetailPage';
+import ContactQuoteForm from './components/ContactQuoteForm';
 import {
   Palette,
   Globe,
@@ -622,10 +623,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* CONTACTO DIRECTO */}
+        {/* CONTACTO DIRECTO + FORMULARIO DE COTIZACIÓN */}
         <section id="contacto" className="bg-[#070b12] text-white px-6 py-20 md:py-24">
-          <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
-            <div className="max-w-[560px] w-full">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-8">
+            {/* COLUMNA IZQUIERDA: LOGO, TITULAR Y BOTONES DIRECTOS */}
+            <div className="lg:col-span-4 w-full">
               <div className="inline-flex items-center gap-3.5 mb-8">
                 <img
                   src="/images/nova-logo.png"
@@ -639,11 +641,11 @@ export default function App() {
                 />
               </div>
 
-              <h2 className="text-3xl md:text-[2.35rem] font-extrabold leading-[1.18] tracking-tight text-white mb-4">
+              <h2 className="text-3xl md:text-[2.15rem] font-extrabold leading-[1.18] tracking-tight text-white mb-4">
                 Tu próximo proyecto comienza con una idea.
               </h2>
-              <p className="text-[0.98rem] leading-relaxed text-slate-400 mb-9">
-                Cuéntanos que tienes en mente. En Nova Creativa estamos listos para ayudarte a desarrollar, renovar o fortalecer la imagen y comunicación de tu negocio.
+              <p className="text-[0.95rem] leading-relaxed text-slate-400 mb-8">
+                Cuéntanos qué tienes en mente. En Nova Creativa estamos listos para ayudarte a desarrollar, renovar o fortalecer la imagen y comunicación de tu negocio.
               </p>
 
               <div className="flex flex-col gap-3.5 w-full max-w-[340px]">
@@ -685,11 +687,17 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-col items-start md:items-center pt-2">
-              <span className="text-[0.95rem] font-bold text-white mb-6 md:mb-8">
+            {/* COLUMNA CENTRAL: FORMULARIO EN EL ESPACIO VACÍO */}
+            <div className="lg:col-span-6 w-full">
+              <ContactQuoteForm />
+            </div>
+
+            {/* COLUMNA DERECHA: SÍGUENOS */}
+            <div className="lg:col-span-2 flex flex-col items-start lg:items-center pt-2">
+              <span className="text-[0.95rem] font-bold text-white mb-6 lg:mb-8">
                 Síguenos
               </span>
-              <div className="flex flex-row md:flex-col items-center gap-6 md:gap-8">
+              <div className="flex flex-row lg:flex-col items-center gap-6 lg:gap-8">
                 <a
                   href={MAILTO_URL}
                   aria-label="Correo electrónico"

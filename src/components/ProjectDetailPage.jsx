@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
+import ContactQuoteForm from './ContactQuoteForm';
 
 function VideoCardWithPoster({ item }) {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -279,13 +280,11 @@ export default function ProjectDetailPage({
                     </div>
                 </section>
 
-                {/* SECCIÓN DE CONTACTO */}
-                <section
-                    id="contacto-proyecto"
-                    className="bg-[#070b12] text-white px-6 py-20 md:py-24 border-t border-slate-800/80"
-                >
-                    <div className="max-w-[1120px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
-                        <div className="max-w-[560px] w-full">
+                {/* CONTACTO DIRECTO + FORMULARIO DE COTIZACIÓN */}
+                <section id="contacto-proyecto" className="bg-[#070b12] text-white px-6 py-20 md:py-24">
+                    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-8">
+                        {/* COLUMNA IZQUIERDA: LOGO, TITULAR Y BOTONES DIRECTOS */}
+                        <div className="lg:col-span-4 w-full">
                             <div className="inline-flex items-center gap-3.5 mb-8">
                                 <img
                                     src="/images/nova-logo.png"
@@ -299,10 +298,10 @@ export default function ProjectDetailPage({
                                 />
                             </div>
 
-                            <h2 className="text-3xl md:text-[2.35rem] font-extrabold leading-[1.18] tracking-tight text-white mb-4">
+                            <h2 className="text-3xl md:text-[2.15rem] font-extrabold leading-[1.18] tracking-tight text-white mb-4">
                                 Tu próximo proyecto comienza con una idea.
                             </h2>
-                            <p className="text-[0.98rem] leading-relaxed text-slate-400 mb-9">
+                            <p className="text-[0.95rem] leading-relaxed text-slate-400 mb-8">
                                 Cuéntanos qué tienes en mente. En Nova Creativa estamos listos para ayudarte a desarrollar, renovar o fortalecer la imagen y comunicación de tu negocio.
                             </p>
 
@@ -313,6 +312,10 @@ export default function ProjectDetailPage({
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
                                 >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0" aria-hidden="true">
+                                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                                    </svg>
                                     <span>WhatsApp</span>
                                 </a>
 
@@ -320,6 +323,10 @@ export default function ProjectDetailPage({
                                     href={mailtoUrl}
                                     className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
                                 >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0" aria-hidden="true">
+                                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
                                     <span>novacreativanic@outlook.com</span>
                                 </a>
 
@@ -329,26 +336,36 @@ export default function ProjectDetailPage({
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-600 text-white text-[0.92rem] font-semibold shadow-[0_0_22px_rgba(6,182,212,0.35),0_0_40px_rgba(0,102,255,0.2)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55),0_0_48px_rgba(0,102,255,0.35)] hover:-translate-y-0.5 transition-all duration-200"
                                 >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0" aria-hidden="true">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                    </svg>
                                     <span>Nova Creativa en Facebook</span>
                                 </a>
                             </div>
                         </div>
 
-                        <div className="flex flex-col items-start md:items-center pt-2">
-                            <span className="text-[0.95rem] font-bold text-white mb-6 md:mb-8">
+                        {/* COLUMNA CENTRAL: FORMULARIO EN EL ESPACIO VACÍO */}
+                        <div className="lg:col-span-6 w-full">
+                            <ContactQuoteForm />
+                        </div>
+
+                        {/* COLUMNA DERECHA: SÍGUENOS */}
+                        <div className="lg:col-span-2 flex flex-col items-start lg:items-center pt-2">
+                            <span className="text-[0.95rem] font-bold text-white mb-6 lg:mb-8">
                                 Síguenos
                             </span>
-                            <div className="flex flex-row md:flex-col items-center gap-6 md:gap-8">
+                            <div className="flex flex-row lg:flex-col items-center gap-6 lg:gap-8">
                                 <a
                                     href={mailtoUrl}
                                     aria-label="Correo electrónico"
                                     className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
                                 >
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
                                         <rect width="20" height="16" x="2" y="4" rx="2" />
                                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                                     </svg>
                                 </a>
+
                                 <a
                                     href={facebookUrl}
                                     target="_blank"
@@ -356,10 +373,11 @@ export default function ProjectDetailPage({
                                     aria-label="Facebook"
                                     className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
                                 >
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
                                         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                                     </svg>
                                 </a>
+
                                 <a
                                     href={whatsappUrl}
                                     target="_blank"
@@ -367,7 +385,7 @@ export default function ProjectDetailPage({
                                     aria-label="WhatsApp"
                                     className="text-slate-300 hover:text-sky-400 hover:-translate-y-0.5 transition-all duration-200"
                                 >
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
                                         <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
                                         <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
                                     </svg>
