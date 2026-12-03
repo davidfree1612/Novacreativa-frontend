@@ -442,17 +442,17 @@ export default function App() {
               </p>
             </div>
 
-            <div className="flex flex-col items-center justify-center p-8 rounded-2xl bg-[#090D16] border border-cyan-500/20 w-full lg:w-auto min-w-[260px]">
-              <img
-                src="/images/nova-logo.png"
-                alt="Isotipo NovaCreativa"
-                className="h-20 w-auto object-contain mb-4"
-              />
-              <img
-                src="/images/nova-letras.png"
-                alt="NovaCreativa"
-                className="h-8 w-auto object-contain brightness-0 invert"
-              />
+            <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-[#090D16] border border-cyan-500/25 shadow-[0_0_30px_rgba(6,182,212,0.1)] w-full lg:w-auto min-w-[260px]">
+              <div className="p-3 rounded-xl bg-white shadow-inner">
+                <img
+                  src="/images/QR.png"
+                  alt="Código QR Nova Creativa"
+                  className="w-44 h-44 object-contain"
+                />
+              </div>
+              <span className="mt-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                Escanea y conéctate
+              </span>
             </div>
           </div>
         </section>
