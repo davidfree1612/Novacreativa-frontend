@@ -45,7 +45,6 @@ export default function ChatWidget() {
 
     useEffect(() => {
         if (isOpen) {
-            setShowBubble(false);
             listEndRef.current?.scrollIntoView({ behavior: "smooth" });
         }
     }, [messages, isLoading, isOpen]);
@@ -217,35 +216,30 @@ export default function ChatWidget() {
             <div className="relative flex flex-col items-end">
                 {!isOpen && showBubble && (
                     <div className="mb-3 flex flex-col items-end">
-                        <div
-                            onClick={() => setIsOpen(true)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") setIsOpen(true);
-                            }}
-                            className="group relative max-w-[245px] cursor-pointer rounded-3xl border border-cyan-400/35 bg-slate-900/95 px-4 py-3 text-left shadow-xl shadow-cyan-950/40 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-cyan-400/70"
-                        >
+                        <div className="relative max-w-[245px] rounded-3xl border border-cyan-400/35 bg-slate-900/95 shadow-xl shadow-cyan-950/40 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-cyan-400/70">
                             <button
                                 type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setShowBubble(false);
-                                }}
+                                onClick={() => setIsOpen(true)}
+                                className="w-full cursor-pointer px-4 py-3 pr-8 text-left"
+                            >
+                                <p className="text-xs font-semibold text-cyan-300">
+                                    ¡Hola! Soy Nova
+                                </p>
+                                <p className="mt-0.5 text-xs leading-snug text-slate-200">
+                                    Tu asistente creativo. ¿Tienes una idea o proyecto? Haz clic aquí y te ayudo.
+                                </p>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => setShowBubble(false)}
                                 aria-label="Ocultar aviso"
-                                className="absolute right-2.5 top-2 rounded-full px-1.5 py-0.5 text-[11px] text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                                className="absolute right-2.5 top-2 cursor-pointer rounded-full px-1.5 py-0.5 text-[11px] text-slate-400 transition hover:bg-slate-800 hover:text-white"
                             >
                                 ✕
                             </button>
-                            <p className="pr-4 text-xs font-semibold text-cyan-300">
-                                ¡Hola! Soy Nova
-                            </p>
-                            <p className="mt-0.5 text-xs leading-snug text-slate-200">
-                                Tu asistente creativo. ¿Tienes una idea o proyecto? Haz clic aquí y te ayudo.
-                            </p>
                         </div>
 
-                        {/* nube de pensamiento */}
                         <span className="mr-7 mt-1 h-2.5 w-2.5 rounded-full border border-cyan-400/40 bg-slate-900 shadow" />
                         <span className="mr-5 mt-1 h-1.5 w-1.5 rounded-full border border-cyan-400/40 bg-slate-900 shadow" />
                     </div>
