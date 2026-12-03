@@ -10,6 +10,30 @@ const INITIAL_MESSAGES = [
     },
 ];
 
+function stripMarkdownSymbols(text) {
+    return String(text || "")
+        .replace(/^#{1,6}\s+/gm, "")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/\*([^*]+)\*/g, "$1")
+        .replace(/\*/g, "");
+}
+
+function renderFormattedMessage(text) {
+    const cleaned = String(text || "").replace(/^#{1,6}\s+/gm, "");
+    const parts = cleaned.split(/(\*\*[^*]+\*\*)/g);
+
+    return parts.map((part, i) => {
+        if (part.startsWith("**") && part.endsWith("**")) {
+            return (
+                <strong key={i} className="font-semibold text-white">
+                    {part.slice(2, -2)}
+                </strong>
+            );
+        }
+        return part.replace(/\*/g, "");
+    });
+}
+
 export default function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState(INITIAL_MESSAGES);
@@ -40,7 +64,7 @@ export default function ChatWidget() {
     const whatsappHref = useMemo(() => {
         const recentTranscript = messages
             .slice(-10)
-            .map((m) => `${m.role === "user" ? "Cliente" : "Nova"}: ${m.content}`)
+            .map((m) => `${m.role === "user" ? "Cliente" : "Nova"}: ${stripMarkdownSymbols(m.content)}`)
             .join("\n");
 
         const text = [
@@ -115,12 +139,12 @@ export default function ChatWidget() {
                                     className={`flex ${isUser ? "justify-end" : "justify-start"}`}
                                 >
                                     <div
-                                        className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 leading-relaxed ${isUser
+                                        className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 leading-relaxed ${isUser
                                             ? "bg-blue-600 text-white"
                                             : "bg-slate-800 text-slate-100"
                                             }`}
                                     >
-                                        {msg.content}
+                                        {isUser ? msg.content : renderFormattedMessage(msg.content)}
                                     </div>
                                 </div>
                             );
