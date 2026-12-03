@@ -64,15 +64,18 @@ function VideoCardWithPoster({ item }) {
 
 export default function ProjectDetailPage({
     project,
+    onBack,
     whatsappUrl,
     mailtoUrl,
     facebookUrl
 }) {
     if (!project) return null;
 
-    const handleBackToProjects = (e) => {
-        e.preventDefault();
-        window.location.href = '/#portafolio';
+    const handleBackToHome = (e, scrollToPortfolio = false) => {
+        if (onBack && !e.ctrlKey && !e.metaKey && e.button === 0) {
+            e.preventDefault();
+            onBack(scrollToPortfolio);
+        }
     };
 
     const galleryItems = project.gallery || [
@@ -91,7 +94,11 @@ export default function ProjectDetailPage({
             {/* BARRA SUPERIOR */}
             <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#070b12]/90 border-b border-slate-800/80">
                 <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-                    <a href="/" className="flex items-center gap-3 group">
+                    <a
+                        href="/"
+                        onClick={(e) => handleBackToHome(e, false)}
+                        className="flex items-center gap-3 group"
+                    >
                         <img
                             src="/images/nova-logo.png"
                             alt="Isotipo NovaCreativa"
@@ -107,7 +114,7 @@ export default function ProjectDetailPage({
                     <div className="flex items-center gap-4">
                         <a
                             href="/#portafolio"
-                            onClick={handleBackToProjects}
+                            onClick={(e) => handleBackToHome(e, true)}
                             className="text-xs font-semibold uppercase tracking-widest text-slate-400 hover:text-cyan-400 transition-colors"
                         >
                             Proyectos
@@ -128,7 +135,7 @@ export default function ProjectDetailPage({
                 <section className="max-w-5xl mx-auto px-6 pt-14 pb-12">
                     <a
                         href="/#portafolio"
-                        onClick={handleBackToProjects}
+                        onClick={(e) => handleBackToHome(e, true)}
                         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-cyan-400 transition-colors mb-10"
                     >
                         <ArrowLeft className="w-4 h-4" />
@@ -327,7 +334,7 @@ export default function ProjectDetailPage({
                                         <rect width="20" height="16" x="2" y="4" rx="2" />
                                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                                     </svg>
-                                    <span>novacreativanic@outlook.com</span>
+                                    <span>novacreativanic@gmail.com</span>
                                 </a>
 
                                 <a

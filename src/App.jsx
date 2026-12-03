@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from 'react';
+import { useState, useRef, useMemo, useEffect } from 'react';
 import LogosMarquee from './components/LogosMarquee';
 import ProjectDetailPage from './components/ProjectDetailPage';
 import ContactQuoteForm from './components/ContactQuoteForm';
@@ -271,15 +271,47 @@ const PROCESS_STEPS = [
 export default function App() {
   const [activeFilter, setActiveFilter] = useState('Todos');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('proyecto');
+  });
 
   const carouselRef = useRef(null);
 
-  const activeProjectFromUrl = useMemo(() => {
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('proyecto');
-    if (!slug) return null;
-    return PROJECTS.find((p) => p.slug === slug) || null;
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSelectedSlug(params.get('proyecto'));
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  const activeProject = useMemo(() => {
+    if (!selectedSlug) return null;
+    return PROJECTS.find((p) => p.slug === selectedSlug) || null;
+  }, [selectedSlug]);
+
+  const openProject = (slug) => {
+    const newUrl = `${window.location.pathname}?proyecto=${slug}`;
+    window.history.pushState({ proyecto: slug }, '', newUrl);
+    setSelectedSlug(slug);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const closeProject = (scrollToPortfolio = false) => {
+    window.history.pushState({}, '', window.location.pathname);
+    setSelectedSlug(null);
+
+    if (scrollToPortfolio) {
+      requestAnimationFrame(() => {
+        document.getElementById('portafolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
 
   const filteredProjects = useMemo(() => {
     return activeFilter === 'Todos'
@@ -299,17 +331,18 @@ export default function App() {
     );
 
     if (matchedProject) {
-      window.open(`?proyecto=${matchedProject.slug}`, '_blank', 'noopener,noreferrer');
+      openProject(matchedProject.slug);
     } else {
       document.getElementById('portafolio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  if (activeProjectFromUrl) {
+  if (activeProject) {
     return (
       <>
         <ProjectDetailPage
-          project={activeProjectFromUrl}
+          project={activeProject}
+          onBack={closeProject}
           whatsappUrl={WHATSAPP_URL}
           mailtoUrl={MAILTO_URL}
           facebookUrl={FACEBOOK_URL}
@@ -498,7 +531,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* PORTAFOLIO (CARRUSEL HORIZONTAL DESLIZABLE -> ABRE CASO DE ESTUDIO EN NUEVA PESTAÑA) */}
+        {/* PORTAFOLIO (CARRUSEL HORIZONTAL DESLIZABLE -> ABRE CASO DE ESTUDIO EN LA MISMA PESTAÑA) */}
         <section id="portafolio" className="py-24 max-w-7xl mx-auto px-6 border-b border-slate-800/80">
           <header className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
             <div>
@@ -563,8 +596,12 @@ export default function App() {
                 key={proj.id}
                 id={`proyecto-slide-${proj.id}`}
                 href={`?proyecto=${proj.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (!e.ctrlKey && !e.metaKey && e.button === 0) {
+                    e.preventDefault();
+                    openProject(proj.slug);
+                  }
+                }}
                 className="snap-start flex-shrink-0 w-[85%] sm:w-[48%] lg:w-[32%] rounded-2xl border border-slate-800 bg-[#111827] hover:border-cyan-500/50 transition-all overflow-hidden flex flex-col justify-between cursor-pointer group"
               >
                 <figure className="aspect-video overflow-hidden bg-[#090D16]">
