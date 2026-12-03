@@ -36,6 +36,7 @@ function renderFormattedMessage(text) {
 
 export default function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
+    const [showBubble, setShowBubble] = useState(true);
     const [messages, setMessages] = useState(INITIAL_MESSAGES);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -44,6 +45,7 @@ export default function ChatWidget() {
 
     useEffect(() => {
         if (isOpen) {
+            setShowBubble(false);
             listEndRef.current?.scrollIntoView({ behavior: "smooth" });
         }
     }, [messages, isLoading, isOpen]);
@@ -112,13 +114,22 @@ export default function ChatWidget() {
     }
 
     return (
-        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 font-sans">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 font-sans">
             {isOpen && (
                 <div className="mb-3 flex h-[78vh] max-h-[calc(100vh-5.5rem)] w-[calc(100vw-2rem)] sm:w-[390px] flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 text-slate-100 shadow-2xl">
                     <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-3">
-                        <div>
-                            <p className="text-sm font-semibold text-white">Nova</p>
-                            <p className="text-xs text-emerald-400">En línea</p>
+                        <div className="flex items-center gap-2.5">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 p-1.5">
+                                <img
+                                    src="/images/LOGOBLANCO.png"
+                                    alt="Nova"
+                                    className="h-full w-full object-contain"
+                                />
+                            </div>
+                            <div>
+                                <p className="text-sm font-semibold text-white">Nova</p>
+                                <p className="text-xs text-emerald-400">En línea</p>
+                            </div>
                         </div>
                         <button
                             type="button"
@@ -203,13 +214,63 @@ export default function ChatWidget() {
                 </div>
             )}
 
-            <button
-                type="button"
-                onClick={() => setIsOpen((prev) => !prev)}
-                className="ml-auto flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-blue-500 cursor-pointer"
-            >
-                <span>{isOpen ? "Ocultar chat" : "Chat Nova"}</span>
-            </button>
+            <div className="relative flex flex-col items-end">
+                {!isOpen && showBubble && (
+                    <div className="mb-3 flex flex-col items-end">
+                        <div
+                            onClick={() => setIsOpen(true)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") setIsOpen(true);
+                            }}
+                            className="group relative max-w-[245px] cursor-pointer rounded-3xl border border-cyan-400/35 bg-slate-900/95 px-4 py-3 text-left shadow-xl shadow-cyan-950/40 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-cyan-400/70"
+                        >
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowBubble(false);
+                                }}
+                                aria-label="Ocultar aviso"
+                                className="absolute right-2.5 top-2 rounded-full px-1.5 py-0.5 text-[11px] text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                            >
+                                ✕
+                            </button>
+                            <p className="pr-4 text-xs font-semibold text-cyan-300">
+                                ¡Hola! Soy Nova
+                            </p>
+                            <p className="mt-0.5 text-xs leading-snug text-slate-200">
+                                Tu asistente creativo. ¿Tienes una idea o proyecto? Haz clic aquí y te ayudo.
+                            </p>
+                        </div>
+
+                        {/* nube de pensamiento */}
+                        <span className="mr-7 mt-1 h-2.5 w-2.5 rounded-full border border-cyan-400/40 bg-slate-900 shadow" />
+                        <span className="mr-5 mt-1 h-1.5 w-1.5 rounded-full border border-cyan-400/40 bg-slate-900 shadow" />
+                    </div>
+                )}
+
+                <button
+                    type="button"
+                    onClick={() => setIsOpen((prev) => !prev)}
+                    aria-label={isOpen ? "Cerrar chat Nova" : "Abrir chat Nova"}
+                    className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 p-3 text-white shadow-lg shadow-cyan-500/30 transition duration-200 hover:scale-105 hover:shadow-cyan-400/50 cursor-pointer"
+                >
+                    {isOpen ? (
+                        <span className="text-lg font-bold leading-none">✕</span>
+                    ) : (
+                        <>
+                            <img
+                                src="/images/LOGOBLANCO.png"
+                                alt="NovaCreativa Assistant"
+                                className="h-full w-full object-contain"
+                            />
+                            <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-400" />
+                        </>
+                    )}
+                </button>
+            </div>
         </div>
     );
 }
