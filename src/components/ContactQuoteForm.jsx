@@ -1,13 +1,6 @@
 import { useState } from 'react';
 import { Send, Mail, CheckCircle2 } from 'lucide-react';
 
-const ROLE_OPTIONS = [
-    'Gerente General',
-    'Coordinador de Mercadeo',
-    'Negocio Propio',
-    'OTRO'
-];
-
 const SERVICE_OPTIONS = [
     'Branding e Identidad Visual',
     'Diseño Gráfico Publicitario',
@@ -22,7 +15,6 @@ export default function ContactQuoteForm({ defaultService = '' }) {
         empresa: '',
         email: '',
         telefono: '',
-        cargo: '',
         servicio: defaultService,
         moneda: 'USD ($)',
         presupuesto: '',
@@ -45,7 +37,6 @@ export default function ContactQuoteForm({ defaultService = '' }) {
             `*Empresa:* ${formData.empresa}`,
             `*Email:* ${formData.email}`,
             formData.telefono ? `*Teléfono:* +505 ${formData.telefono}` : null,
-            `*Cargo:* ${formData.cargo}`,
             `*Servicio de interés:* ${formData.servicio}`,
             formData.presupuesto
                 ? `*Presupuesto estimado:* ${currencySymbol} ${formData.presupuesto} (${formData.moneda})`
@@ -155,31 +146,8 @@ export default function ContactQuoteForm({ defaultService = '' }) {
                 </div>
             </div>
 
-            {/* FILA 3: CARGO Y SERVICIO DE INTERÉS */}
+            {/* FILA 3: SERVICIO DE INTERÉS Y PRESUPUESTO */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label htmlFor="quote-cargo" className={labelBaseClass}>
-                        ¿Cuál es tu cargo? <span className="text-cyan-400">*</span>
-                    </label>
-                    <select
-                        id="quote-cargo"
-                        name="cargo"
-                        required
-                        value={formData.cargo}
-                        onChange={handleChange}
-                        className={`${inputBaseClass} cursor-pointer`}
-                    >
-                        <option value="" disabled className="bg-[#0d1320] text-slate-400">
-                            - Opciones -
-                        </option>
-                        {ROLE_OPTIONS.map((role) => (
-                            <option key={role} value={role} className="bg-[#0d1320] text-slate-100">
-                                {role}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-
                 <div>
                     <label htmlFor="quote-servicio" className={labelBaseClass}>
                         ¿Servicio de interés? <span className="text-cyan-400">*</span>
@@ -202,43 +170,42 @@ export default function ContactQuoteForm({ defaultService = '' }) {
                         ))}
                     </select>
                 </div>
-            </div>
 
-            {/* FILA 4: PRESUPUESTO LIBRE CON SELECTOR DE MONEDA */}
-            <div>
-                <label htmlFor="quote-presupuesto" className={labelBaseClass}>
-                    Presupuesto estimado <span className="text-slate-400 font-normal">(opcional)</span>
-                </label>
-                <div className="flex items-center rounded-xl bg-[#0d1320] border border-slate-700/80 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all overflow-hidden">
-                    <select
-                        aria-label="Moneda del presupuesto"
-                        name="moneda"
-                        value={formData.moneda}
-                        onChange={handleChange}
-                        className="px-3 py-2.5 bg-slate-800/70 border-r border-slate-700/80 text-xs font-semibold text-cyan-300 focus:outline-none cursor-pointer shrink-0"
-                    >
-                        <option value="USD ($)" className="bg-[#0d1320] text-slate-100">
-                            USD ($)
-                        </option>
-                        <option value="NIO (C$)" className="bg-[#0d1320] text-slate-100">
-                            NIO (C$)
-                        </option>
-                    </select>
-                    <input
-                        id="quote-presupuesto"
-                        type="number"
-                        name="presupuesto"
-                        min="0"
-                        step="any"
-                        value={formData.presupuesto}
-                        onChange={handleChange}
-                        placeholder="Ej. 250 o la cantidad que tengas disponible"
-                        className="w-full bg-transparent px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
-                    />
+                <div>
+                    <label htmlFor="quote-presupuesto" className={labelBaseClass}>
+                        Presupuesto estimado <span className="text-slate-400 font-normal">(opcional)</span>
+                    </label>
+                    <div className="flex items-center rounded-xl bg-[#0d1320] border border-slate-700/80 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all overflow-hidden">
+                        <select
+                            aria-label="Moneda del presupuesto"
+                            name="moneda"
+                            value={formData.moneda}
+                            onChange={handleChange}
+                            className="px-2.5 py-2.5 bg-slate-800/70 border-r border-slate-700/80 text-xs font-semibold text-cyan-300 focus:outline-none cursor-pointer shrink-0"
+                        >
+                            <option value="USD ($)" className="bg-[#0d1320] text-slate-100">
+                                USD ($)
+                            </option>
+                            <option value="NIO (C$)" className="bg-[#0d1320] text-slate-100">
+                                NIO (C$)
+                            </option>
+                        </select>
+                        <input
+                            id="quote-presupuesto"
+                            type="number"
+                            name="presupuesto"
+                            min="0"
+                            step="any"
+                            value={formData.presupuesto}
+                            onChange={handleChange}
+                            placeholder="Ej. 250"
+                            className="w-full bg-transparent px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+                        />
+                    </div>
                 </div>
             </div>
 
-            {/* FILA 5: HÁBLANOS ACERCA DE TU PROYECTO */}
+            {/* FILA 4: HÁBLANOS ACERCA DE TU PROYECTO */}
             <div>
                 <label htmlFor="quote-mensaje" className={labelBaseClass}>
                     Háblanos acerca de tu proyecto <span className="text-cyan-400">*</span>
@@ -283,4 +250,4 @@ export default function ContactQuoteForm({ defaultService = '' }) {
             )}
         </form>
     );
-} 
+}
