@@ -26,7 +26,7 @@ const NAV_LINKS = [
   { label: 'Contacto', href: '#contacto' }
 ];
 
-const CATEGORIES = ['Todos', 'Branding', 'Web', '3D & Motion'];
+const CATEGORIES = ['Todos', 'Branding', 'Manejo de Redes Sociales'];
 
 const WHATSAPP_URL =
   'https://wa.me/50582241088?text=' +
@@ -70,8 +70,8 @@ const PROJECTS = [
     title: 'AUTOPARTES ALBUQUERQUE',
     client: 'Autopartes Albuquerque',
     year: '2026',
-    category: 'Branding',
-    tags: ['Branding', 'Diseño Publicitario', 'Identidad Visual'],
+    category: 'Manejo de Redes Sociales',
+    tags: ['Manejo de Redes Sociales', 'Diseño Publicitario', 'Contenido Digital'],
     image: '/images/albuquerquebaner.jpg',
     theProject: [
       'Autopartes Albuquerque necesitaba estructurar una línea gráfica comercial sólida que comunicara confianza, disponibilidad inmediata de repuestos para equipo pesado y respaldo técnico en Nueva Guinea.',
@@ -102,8 +102,8 @@ const PROJECTS = [
     title: 'MULTEC',
     client: 'MULTEC',
     year: '2026',
-    category: 'Web',
-    tags: ['Branding', 'Diseño Publicitario', 'Comunicación Comercial'],
+    category: 'Manejo de Redes Sociales',
+    tags: ['Manejo de Redes Sociales', 'Diseño Publicitario', 'Comunicación Comercial'],
     image: '/images/multecbaner.png',
     theProject: [
       'MULTEC requería fortalecer su comunicación comercial en Nueva Guinea y Ciudad El Rama para promover tanto la venta de equipos de climatización como sus servicios técnicos de mantenimiento preventivo.'
@@ -126,8 +126,8 @@ const PROJECTS = [
     title: 'SEGMECO',
     client: 'SEGMECO · Servicios Generales de Mantenimiento y Comercial',
     year: '2026',
-    category: '3D & Motion',
-    tags: ['Diseño Gráfico', 'Comunicación Corporativa', 'Publicidad'],
+    category: 'Manejo de Redes Sociales',
+    tags: ['Manejo de Redes Sociales', 'Diseño Gráfico', 'Producción Audiovisual'],
     image: '/images/segmecobaner.png',
     theProject: [
       'SEGMECO buscaba posicionar sus servicios especializados en sistemas eléctricos, climatización y refrigeración comercial mediante piezas visuales claras y confiables.'
@@ -154,7 +154,7 @@ const PROJECTS = [
     title: 'FRANCINNY',
     client: 'Francinny Luxury Nails',
     year: '2026',
-    category: 'Web',
+    category: 'Branding',
     tags: ['Branding', 'Identidad Visual', 'Papelería y Packaging'],
     image: '/images/francinnybaner.png',
     theProject: [
@@ -221,8 +221,8 @@ const PROJECTS = [
     title: 'SUZUKI MOTOS',
     client: 'Suzuki Motos Caribe Sur',
     year: '2026',
-    category: 'Branding',
-    tags: ['Branding', 'Diseño Publicitario', 'Campaña Digital'],
+    category: 'Manejo de Redes Sociales',
+    tags: ['Manejo de Redes Sociales', 'Diseño Publicitario', 'Campaña Digital'],
     image: '/images/suzukibaner.png',
     theProject: [
       'Suzuki Motos Caribe Sur necesitaba una campaña visual de alto impacto para impulsar la línea DR 150 en Nueva Guinea y San Carlos, conectando con el espíritu todo terreno de la región.'
@@ -500,7 +500,7 @@ export default function App() {
 
         {/* PORTAFOLIO (CARRUSEL HORIZONTAL DESLIZABLE -> ABRE CASO DE ESTUDIO EN NUEVA PESTAÑA) */}
         <section id="portafolio" className="py-24 max-w-7xl mx-auto px-6 border-b border-slate-800/80">
-          <header className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <header className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
             <div>
               <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-3">
                 NUESTRO TRABAJO
@@ -514,13 +514,16 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <nav aria-label="Filtro de proyectos" className="flex gap-2 bg-[#111827] p-1.5 rounded-xl border border-slate-800">
+              <nav
+                aria-label="Filtro de proyectos"
+                className="flex flex-wrap gap-2 bg-[#111827] p-1.5 rounded-xl border border-slate-800"
+              >
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setActiveFilter(cat)}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${activeFilter === cat
+                    className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${activeFilter === cat
                       ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.35)]'
                       : 'text-slate-400 hover:text-slate-50'
                       }`}
